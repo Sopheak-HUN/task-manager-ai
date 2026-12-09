@@ -160,3 +160,13 @@ test('a missing project returns 404', function (string $method) {
 
     $this->json($method, '/api/projects/999999', ['name' => 'Ghost'])->assertNotFound();
 })->with(['GET', 'PUT', 'DELETE']);
+
+test('the api rejects more than sixty requests a minute', function () {
+    Sanctum::actingAs(User::factory()->create());
+
+    foreach (range(1, 60) as $_) {
+        $this->getJson('/api/projects')->assertOk();
+    }
+
+    $this->getJson('/api/projects')->assertTooManyRequests();
+});
