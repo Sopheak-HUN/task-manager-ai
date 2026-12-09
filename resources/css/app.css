@@ -1,3 +1,48 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Shared palette also covers badges replaced by the task-status JavaScript. */
+@layer components {
+    .dark body { @apply bg-gray-900 text-gray-100; }
+    .dark .bg-white { background-color: theme('colors.gray.800'); }
+    .dark .bg-gray-100 { @apply bg-gray-900; }
+    .dark .bg-gray-200 { @apply bg-gray-700; }
+    .dark .bg-gray-800 { background-color: theme('colors.indigo.600'); }
+    .dark .hover\:bg-gray-700:hover, .dark .focus\:bg-gray-700:focus { background-color: theme('colors.indigo.500'); }
+    .dark .active\:bg-gray-900:active { background-color: theme('colors.indigo.700'); }
+    .dark .text-gray-900, .dark .text-gray-800 { color: theme('colors.gray.100'); }
+    .dark .text-gray-700, .dark .text-gray-600 { @apply text-gray-300; }
+    .dark .text-gray-500 { @apply text-gray-400; }
+    .dark .border-gray-100, .dark .border-gray-200, .dark .border-gray-300 { @apply border-gray-600; }
+    .dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { @apply border-gray-600; }
+
+    .dark .bg-blue-100 { @apply bg-blue-950; }
+    .dark .text-blue-800 { @apply text-blue-200; }
+    .dark .bg-green-50, .dark .bg-green-100 { @apply bg-green-950; }
+    .dark .text-green-600, .dark .text-green-800 { @apply text-green-300; }
+    .dark .border-green-200 { @apply border-green-800; }
+    .dark .bg-yellow-100 { @apply bg-yellow-950; }
+    .dark .text-yellow-800 { @apply text-yellow-200; }
+    .dark .bg-red-100 { @apply bg-red-950; }
+    .dark .text-red-600, .dark .text-red-800 { @apply text-red-300; }
+    .dark .bg-indigo-50 { @apply bg-indigo-950; }
+    .dark .text-indigo-600, .dark .text-indigo-700 { @apply text-indigo-300; }
+
+    .dark .hover\:bg-gray-50:hover, .dark .hover\:bg-gray-100:hover,
+    .dark .focus\:bg-gray-50:focus, .dark .focus\:bg-gray-100:focus { @apply bg-gray-700; }
+    .dark .focus\:bg-indigo-100:focus { @apply bg-indigo-900; }
+    .dark .hover\:text-gray-500:hover, .dark .hover\:text-gray-700:hover,
+    .dark .hover\:text-gray-800:hover, .dark .hover\:text-gray-900:hover,
+    .dark .focus\:text-gray-500:focus, .dark .focus\:text-gray-700:focus,
+    .dark .focus\:text-gray-800:focus { @apply text-white; }
+    .dark .hover\:text-indigo-800:hover, .dark .focus\:text-indigo-800:focus { @apply text-indigo-200; }
+    .dark .hover\:text-red-800:hover { @apply text-red-200; }
+
+    .dark input:not([type='checkbox']):not([type='radio']),
+    .dark textarea, .dark select { @apply bg-gray-900 text-gray-100; }
+    .dark input::placeholder, .dark textarea::placeholder { @apply text-gray-400; }
+    .dark input[type='checkbox']:not(:checked),
+    .dark input[type='radio']:not(:checked) { @apply bg-gray-900; }
+    .dark *, .dark ::before, .dark ::after { --tw-ring-offset-color: theme('colors.gray.800'); }
+}
