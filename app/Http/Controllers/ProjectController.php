@@ -56,7 +56,8 @@ class ProjectController extends Controller
     {
         Gate::authorize('view', $project);
 
-        $status = TaskStatus::tryFrom((string) $request->query('status', ''));
+        $filter = $request->query('status');
+        $status = is_string($filter) ? TaskStatus::tryFrom($filter) : null;
 
         $tasks = $project->tasks()
             ->when($status, fn ($query) => $query->where('status', $status))

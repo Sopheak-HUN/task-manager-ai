@@ -252,7 +252,7 @@ describe('show page filtering and ordering', function () {
             ->assertDontSee('Ongoing charlie');
     });
 
-    test('an invalid status filter is ignored and shows all tasks', function () {
+    test('an invalid status filter is ignored and shows all tasks', function (mixed $filter) {
         $user = User::factory()->create();
         $project = Project::factory()->for($user)->create();
         $tasks = collect([
@@ -262,10 +262,13 @@ describe('show page filtering and ordering', function () {
         ]);
 
         $this->actingAs($user)
-            ->get(route('projects.show', ['project' => $project, 'status' => 'bogus']))
+            ->get(route('projects.show', ['project' => $project, 'status' => $filter]))
             ->assertOk()
             ->assertViewHas('tasks', fn ($shown) => $shown->pluck('id')->sort()->values()->all() === $tasks->pluck('id')->sort()->values()->all());
-    });
+    })->with([
+        'unknown value' => ['bogus'],
+        'array' => [['done']],
+    ]);
 
     test('tasks are ordered by due date with undated tasks last, then by id', function () {
         $user = User::factory()->create();
