@@ -1,4 +1,5 @@
 import './bootstrap';
+import './tasks';
 
 import Alpine from 'alpinejs';
 
