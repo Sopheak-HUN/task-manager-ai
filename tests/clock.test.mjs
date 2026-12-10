@@ -7,7 +7,7 @@ const moment = new Date('2026-12-09T23:30:00Z');
 
 test('formats the date, time and zone in the requested timezone', () => {
     assert.deepEqual(formatClock(moment, { locale: 'en-US', timeZone: 'Asia/Phnom_Penh' }), {
-        date: 'Thu, Dec 10, 2026',
+        date: 'ព្រហស្បតិ៍ ១០ ធ្នូ ២០២៦',
         time: '6:30 AM',
         zone: 'Asia/Phnom_Penh (GMT+7)',
         iso: '2026-12-09T23:30:00.000Z',
@@ -16,7 +16,7 @@ test('formats the date, time and zone in the requested timezone', () => {
 
 test('visitors in different timezones see their own local date and time', () => {
     const newYork = formatClock(moment, { locale: 'en-US', timeZone: 'America/New_York' });
-    assert.equal(newYork.date, 'Wed, Dec 9, 2026');
+    assert.equal(newYork.date, 'ពុធ ៩ ធ្នូ ២០២៦');
     assert.equal(newYork.time, '6:30 PM');
     assert.equal(newYork.zone, 'America/New_York (GMT-5)');
 });
