@@ -22,7 +22,8 @@
             </div>
 
             <!-- Settings Dropdown -->
-            <div class="ms-auto flex items-center px-2">
+            <div class="ms-auto flex items-center gap-4 px-2">
+                <x-nav-clock class="hidden lg:flex whitespace-nowrap text-end" />
                 <x-theme-toggle />
             </div>
             <div class="hidden sm:flex sm:items-center sm:ms-6">
@@ -40,6 +41,7 @@
                     </x-slot>
 
                     <x-slot name="content">
+                        <x-nav-clock class="px-4 py-2 border-b border-gray-100 lg:hidden" />
                         <x-dropdown-link :href="route('profile.edit')">
                             {{ __('Profile') }}
                         </x-dropdown-link>
@@ -73,6 +75,7 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
+            <x-nav-clock class="px-4 pb-2" />
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
